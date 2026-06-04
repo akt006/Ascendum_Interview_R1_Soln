@@ -1,0 +1,63 @@
+Write a query to calculate the average age of employees in each department. 2 col name and avg age 
+
+select distinct d.name , avg(e.age) over (partition by e.department_id ) as avg_age 
+from employees e
+join departments d
+on e.department_id = d.id 
+
++------------+---------+
+| name       | avg_age |
++------------+---------+
+| IT         | 37.5500 |
+| HR         | 38.4000 |
+| Finance    | 41.4500 |
+| Marketing  | 41.4000 |
+| Operations | 38.5500 |
++------------+---------+
+
+
+Write a query to find the department with the highest number of employees whose age is above 40.|| dept name and count
+
+select d.name , count(e.id)
+from employees e
+join departments d 
+on e.department_id = d.id 
+where e.age > 40 
+group by 1 
+order by 2 desc 
+limit 1
+
++------------+-------------+
+| name       | count(e.id) |
++------------+-------------+
+| Operations |         101 |
++------------+-------------+
+
+
+Write a query to retrieve the count of employees who have in joined in last 100 days.|| count req only
+
+NOTE : Alternate approach Also can use current_date functionality along with days difference to create more usable query but syntax for the days difference is something that i cant catch for now thats why hardcodes the date of t-100 days 
+
+select count(id)  from employees where joining_date >= '2026-02-24'
++-----------+
+| count(id) |
++-----------+
+|       100 |
++-----------+
+
+Write a query to update the joining date of all employees in the HR department to the yesterday.|| 
+
+update  employees 
+set joining_date='2026-06-03'
+where department_id=2
+
+Write a query to retrieve the count of employees who have in joined in last 100 days.|| 
+
+select count(id)  from employees where joining_date >= '2026-02-24';
+
++-----------+
+| count(id) |
++-----------+
+|       280 |
++-----------+
+
